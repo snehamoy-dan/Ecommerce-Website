@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorer Shibaji - Home</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Lato:wght@400;700&family=Poppins:wght@400;500;700&family=Tiro+Bangla:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        /* Your new color scheme */
+        :root {
+            --color-beige: #ffffff;
+            --color-green: #000000;
+            --color-terracotta: #ee4e13;
+            --color-dark-text: #000000;
+            --color-white: #ffffff;
+            --font-heading: 'Hind Siliguri', 'Poppins', sans-serif;
+            --font-body: 'Lato', 'Poppins', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--color-beige); /* Now white */
+            color: var(--color-dark-text); /* Now black */
+            font-family: var(--font-body);
+            line-height: 1.7;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: 1px;}
+        h2 { font-size: 2.5rem; margin-bottom: 36px; color: var(--color-green); text-align: center;}
+        section { padding: 60px 0; }
+        a { text-decoration: none; color: var(--color-terracotta); transition: color 0.3s;}
+        a:hover { color: var(--color-green);}
+        
+        .btn {
+            display: inline-block; padding: 13px 30px; border-radius: 50px;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s;
+            outline: none; border: none; cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-terracotta) 0%, #c15932 100%);
+            color: var(--color-white);
+            box-shadow: 0 4px 15px rgba(210, 106, 68, 0.25);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #c15932 0%, var(--color-terracotta) 100%);
+            color: var(--color-white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(210, 106, 68, 0.35);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-white); 
+            border: 2px solid var(--color-white); 
+        }
+        .btn-secondary:hover {
+            background: var(--color-white);
+            color: var(--color-green);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(47, 79, 79, 0.2);
+        }
+
+        /* --- TRANSPARENT/FROSTED NAVBAR --- */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 28px;
+            position: absolute; /* Floats on top */
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            background: transparent; /* FULLY transparent by default */
+            backdrop-filter: blur(0px); /* No blur by default */
+            -webkit-backdrop-filter: blur(0px);
+            transition: background 0.3s ease, padding 0.3s ease, backdrop-filter 0.3s ease;
+        }
+        
+        /* This is the state when scrolled */
+        .navbar.scrolled {
+            position: fixed; /* Sticks to top */
+            padding: 10px 28px; /* Shrinks */
+            background: rgba(0, 0, 0, 0.5); /* UPDATED: Black transparent bg */
+            backdrop-filter: blur(10px); /* Frosted glass blur */
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Subtle shadow */
+        }
+        
+        /* Logo Link: shade removed */
+        .navbar .logo-link {
+            background: transparent; 
+            padding: 0; 
+            border-radius: 10px;
+            box-shadow: none; 
+            transition: background 0.3s;
+        }
+
+        .logo-img { 
+            height: 48px; width: auto; display: block;
+            transition: height 0.3s ease;
+        }
+        .navbar.scrolled .logo-img {
+            height: 40px; /* Logo shrinks on scroll */
+        }
+
+        .menu { display: flex; gap: 0.8rem; list-style: none; }
+        .menu li { margin-left: 18px;}
+        
+        /* Links are always white (for both transparent and frosted) */
+        .menu a {
+            color: var(--color-white);
+            font-size: 1.08rem; 
+            font-weight: 600; 
+            padding: 6px 13px;
+            border-radius: 22px; 
+            transition: background 0.2s, color 0.3s;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2); 
+        }
+        
+        .menu a:hover { 
+            background: rgba(255,255,255,0.15); 
+        }
+        .menu a.active {
+            background: rgba(255,255,255,0.15); 
+            color: var(--color-white);
+        }
+        
+        /* Cart icon is always white */
+        .cart-icon {
+            position: relative; font-size: 1.5rem; cursor: pointer; 
+            color: var(--color-white); 
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2); 
+            transition: color 0.3s ease;
+        }
+
+        .cart-count {
+            position: absolute; top: -6px; right: -12px;
+            background: var(--color-terracotta); color: var(--color-white);
+            padding: 4px 7px; border-radius: 50%; font-size: .76rem; font-weight: 700; display: none;
+        }
+        .cart-count.visible { display: block; }
+
+       /* --- HERO & LOAD ANIMATIONS --- */
+        .hero {
+            background:
+                linear-gradient(to bottom, rgba(255,255,255,0) 70%, var(--color-white) 100%), 
+                linear-gradient(to bottom right, rgba(255,255,255,0.12) 38%, rgba(47,79,79,0.40) 70%),
+                url('WhatsApp Image at 22.50.28_aad4d275.jpg');
+            background-size: cover; 
+            background-position: center;
+            min-height: 80vh; 
+            padding-top: 200px;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            color: var(--color-white); 
+            padding-bottom: 50px;
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            color: var(--color-white); 
+            /* UPDATED: Added text-shadow to create a border */
+            text-shadow: 
+                -1px -1px 0 var(--color-green),  
+                 1px -1px 0 var(--color-green),
+                -1px  1px 0 var(--color-green),
+                 1px  1px 0 var(--color-green),
+                 0 0 15px rgba(0,0,0,0.4); /* subtle glow */
+            font-family: var(--font-heading); /* Ensures Bengali font loads */
+            margin-bottom: 32px;
+            animation: fadeInUp 1s ease-out;
+        }
+        .hero .cta-buttons { 
+            display: flex; gap: 13px; justify-content: center; margin-top: 18px;
+            animation: fadeIn 1s ease-out 0.5s;
+            animation-fill-mode: both;
+        }
+
+
+        /* --- UPDATED: Featured Merchandise --- */
+        .featured-merchandise { 
+            background: var(--color-white); /* White background */
+            padding-top: 0;
+            position: relative; /* For arrow positioning */
+        }
+        
+        .product-card {
+            background: #f9f9f9; /* Changed from beige to light grey */
+            border-radius: 14px; 
+            box-shadow: 0 5px 22px rgba(0,0,0,0.08); /* Darker shadow */
+            overflow: hidden; 
+            text-align: center; 
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between;
+        }
+        .product-card:hover { 
+            transform: translateY(-7px) scale(1.02); 
+            box-shadow: 0 16px 38px rgba(238, 78, 19, 0.18); /* Terracotta shadow */
+        }
+        .product-card img { width: 100%; height: 280px; object-fit: cover;}
+        .product-card-content { padding: 21px;}
+        .product-card h3 { font-size: 1.32rem; margin-bottom: 8px;}
+        .product-card .price { font-size: 1.15rem; font-weight: 700; color: var(--color-terracotta); margin-bottom: 16px;}
+        
+        /* NEW: Swiper Carousel Styles */
+        .swiper {
+            width: 100%;
+            padding-top: 10px; /* Space for shadow */
+            padding-bottom: 10px; /* Space for shadow */
+        }
+        .swiper-slide {
+            width: 300px; /* Set slide width */
+        }
+        .swiper-slide .product-card {
+            height: 100%; 
+            margin-bottom: 10px; /* Space for shadow */
+        }
+        .swiper-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            background: var(--color-white);
+            color: var(--color-terracotta);
+            border-radius: 50%;
+            border: 1px solid #eee;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 10;
+        }
+        .swiper-nav-btn:hover {
+            background: var(--color-terracotta);
+            color: var(--color-white);
+        }
+        .swiper-button-prev {
+            left: -10px;
+        }
+        .swiper-button-next {
+            right: -10px;
+        }
+        .swiper-nav-btn.swiper-button-disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* --- About Intro --- */
+        .about-intro { 
+            background: linear-gradient(90deg, #f9f9f9 63%, #f0f0f0 100%); /* Light grey gradient */
+        }
+        .about-intro-content {
+            display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px;
+        }
+        .about-intro-content img {
+            width: 100%; max-width: 390px; border-radius: 16px; box-shadow: 0 12px 33px rgba(0,0,0, 0.12);
+            margin: 0 auto;
+        }
+        .about-intro-text h2 { margin-bottom: 14px; text-align: left;}
+        .about-intro-text p { font-size: 1.1rem; margin-bottom: 28px; color: var(--color-green);}
+
+        /* --- Gallery --- */
+        .gallery { background: var(--color-white);}
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 11px;
+        }
+        .gallery-item { overflow: hidden; border-radius: 9px; }
+        .gallery-item img {
+            width: 100%; height: 100%; max-height: 220px; object-fit: cover; transition: transform 0.42s;
+        }
+        .gallery-item img:hover { transform: scale(1.09);}
+        
+        /* --- Testimonials --- */
+        .testimonial-container {
+            display: grid; grid-template-columns: repeat(auto-fit,minmax(290px,1fr)); gap: 25px;
+        }
+        .testimonial-card {
+            background: #f9f9f9; /* Light grey */
+            padding: 28px; border-radius: 17px; text-align: center;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.09);
+        }
+        .testimonial-card img {
+            width: 82px; height: 82px; border-radius: 50%; object-fit: cover;
+            margin-bottom: 17px; border: 5px solid var(--color-terracotta);
+        }
+        .testimonial-card p { font-style: italic; margin-bottom: 17px; color: var(--color-green);}
+        .testimonial-card .name { font-weight: 700; color: var(--color-terracotta);}
+        
+        /* --- Newsletter --- */
+        .newsletter {
+            background: linear-gradient(87deg, var(--color-terracotta) 93%, #ea7c4f 100%);
+            color: var(--color-white); text-align: center;
+        }
+        .newsletter h2 { color: var(--color-white);}
+        .newsletter p { font-size: 1.12rem; margin-bottom: 26px; color: #fbeee0;}
+        .newsletter-form {
+            display: flex; justify-content: center; max-width: 480px; margin: 0 auto;
+        }
+        .newsletter-form input[type="email"] {
+            flex-grow: 1; padding: 15px;
+            border: none; border-radius: 50px 0 0 50px; font-size: 1rem; font-family: var(--font-body);
+        }
+        .newsletter-form button {
+            padding: 15px 30px; background: var(--color-green); color: var(--color-white);
+            font-family: var(--font-body); font-weight: 700; font-size: 1rem; cursor: pointer;
+            border-radius: 0 50px 50px 0; transition: background .3s;
+        }
+        .newsletter-form button:hover { background: #234646;}
+
+        /* --- Footer --- */
+        footer {
+            background: var(--color-green); color: var(--color-beige); padding: 50px 0 22px;
+        }
+        .footer-container {
+            display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 27px; margin-bottom: 34px;
+        }
+        .footer-column h4 { font-family: var(--font-heading); color: var(--color-white); font-size: 1.15rem; margin-bottom: 17px;}
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 7px; }
+        .footer-column a, .footer-column p { color: var(--color-beige); opacity: .75;}
+        .footer-column a:hover { opacity: 1; color: var(--color-white);}
+        .social-icons { display: flex; gap: 17px;}
+        .social-icons a { font-size: 1.4rem;}
+        .copyright { text-align: center; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.15); opacity: .64;}
+        
+        /* --- Media Queries --- */
+        @media (max-width: 992px) {
+            .about-intro-content { grid-template-columns: 1fr; gap: 28px;}
+            .about-intro-content img { margin-bottom: 20px; max-width: 350px;}
+            .about-intro-text { text-align: center;}
+            .about-intro-text h2 { text-align: center;}
+            .gallery-grid { grid-template-columns: repeat(2,1fr);}
+        }
+        @media (max-width: 768px) {
+            .navbar { 
+                flex-direction: column; 
+                padding: 14px;
+                position: sticky; 
+                background: var(--color-white);
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+            }
+            .navbar .logo-link { margin-bottom: 14px;}
+            .menu { flex-wrap: wrap; justify-content: center;}
+            .menu a {
+                color: var(--color-green);
+                text-shadow: none;
+            }
+            .menu a:hover, .menu a.active {
+                background: #f9f9f9; 
+                color: var(--color-terracotta);
+            }
+            .cart-icon {
+                color: var(--color-green); 
+                text-shadow: none;
+                position: absolute; 
+                top: 28px;
+                right: 28px;
+            }
+            
+            .hero { padding-top: 100px; min-height: 70vh;}
+            .hero h1 { font-size: 2.2rem;}
+            .hero .cta-buttons { flex-direction: column;}
+            .btn { margin: 8px 0;}
+            .gallery-grid { grid-template-columns: 1fr;}
+            .footer-container { text-align: center;}
+            .social-icons { justify-content: center;}
+            
+            /* NEW: Hide swiper arrows on mobile */
+            .swiper-nav-btn {
+                display: none;
+            }
+        }
+
+        /* --- Keyframe Animations for Hero --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* --- Animation on Scroll Classes --- */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo-link">
+            <img src="111-removebg-preview.png" alt="Explorer Shibaji Logo" class="logo-img">
+        </a>
+        <ul class="menu">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="travel.html">Travel</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+        <a href="checkout.html" class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count"></span>
+        </a>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <h1>ভ্রমণ মানে অনুভবের গল্প — Explorer Shibaji</h1>
+            <div class="cta-buttons">
+                <a href="shop.html" class="btn btn-primary">Shop Now</a>
+                <a href="travel.html" class="btn btn-secondary">Explore Journeys</a>
+            </div>
+        </section>
+
+        <section class="featured-merchandise" id="shop">
+            <div class="container hidden">
+                <h2 class="hidden">Featured Merchandise</h2>
+                
+                <div class="swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="product-card">
+                                <img src="Green.jpg" alt="Explorer T-Shirt">
+                                <div class="product-card-content">
+                                    <h3>Wanderlust Tee (Forest Green)</h3>
+                                    <div class="price">₹799</div>
+                                    <a href="shop.html" class="btn btn-primary">View Product</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="product-card">
+                                <img src="Gemini_Generated_Image_hy4p38hy4p38hy4p.png" alt="Travel Calendar 2025">
+                                <div class="product-card-content">
+                                    <h3>Himalayan Trails Calendar 2025</h3>
+                                    <div class="price">₹499</div>
+                                    <a href="shop.html" class="btn btn-primary">View Product</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="product-card">
+                                <img src="Black.jpg" alt="Black T-Shirt">
+                                <div class="product-card-content">
+                                    <h3>Wanderlust Tee (Charcoal Black)</h3>
+                                    <div class="price">₹349</div>
+                                    <a href="shop.html" class="btn btn-primary">View Product</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="product-card">
+                                <img src="Gemini_Generated_Image_tlp7dltlp7dltlp7.png" alt="Travel Calendar 2025">
+                                <div class="product-card-content">
+                                    <h3>Himalayan Trails Calendar 2025</h3>
+                                    <div class="price">₹499</div>
+                                    <a href="shop.html" class="btn btn-primary">View Product</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                             <div class="product-card">
+                                <img src="https://images.pexels.com/photos/1207918/pexels-photo-1207918.jpeg" alt="Enamel Mug">
+                                <div class="product-card-content">
+                                    <h3>'Adventure Awaits' Coffee Mug</h3>
+                                    <div class="price">₹299</div>
+                                    <a href="shop.html" class="btn btn-primary">View Product</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                             <div class="product-card">
+                                <img src="https://images.pexels.com/photos/1124465/pexels-photo-1124465.jpeg" alt="Beanie">
+                                <div class="product-card-content">
+                                    <h3>Adventure Awaits Travel Cap</h3>
+                                    <div class="price">₹199</div>
+                                    <a href="shop.html" class="btn btn-primary">View Product</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                             <div class="product-card">
+                                <img src="https://images.pexels.com/photos/15569097/pexels-photo-15569097.jpeg" alt="Beanie">
+                                <div class="product-card-content">
+                                    <h3>Wanderlust Travel Fridge Magnet</h3>
+                                    <div class="price">₹99</div>
+                                    <a href="shop.html" class="btn btn-primary">View Product</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-button-prev swiper-nav-btn"></div>
+                <div class="swiper-button-next swiper-nav-btn"></div>
+                
+            </div>
+        </section>
+
+
+        <section class="about-intro" id="about-intro">
+            <div class="container">
+                <div class="about-intro-content hidden">
+                    <img src="WhatsApp Image 2025-10-28 at 23.00.09_38fa123a.jpg" alt="Explorer Shibaji on a trail">
+                    <div class="about-intro-text">
+                        <h2>The Explorer's Story</h2>
+                        <p>From Bengal’s hills to Himalayan trails — Shibaji’s lens captures stories you can wear. Travel isn't just about places, it's about feeling. We've bottled that wanderlust into every product.</p>
+                        <a href="about.html" class="btn btn-primary">Know More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery" id="gallery">
+            <div class="container">
+                <h2 class="hidden">Snapshots from the Road</h2>
+                <div class="gallery-grid hidden">
+                    <div class="gallery-item"><img src="https://images.pexels.com/photos/2131856/pexels-photo-2131856.jpeg" alt="Forest trail"></div>
+                    <div class="gallery-item"><img src="https://images.pexels.com/photos/3408744/pexels-photo-3408744.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Mountain sunset"></div>
+                    <div class="gallery-item"><img src="https://images.pexels.com/photos/632522/pexels-photo-632522.jpeg" alt="Aurora"></div>
+                    <div class="gallery-item"><img src="https://images.pexels.com/photos/210012/pexels-photo-210012.jpeg" alt="Mountain lake"></div>
+                    <div class="gallery-item"><img src="https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg" alt="Camper van"></div>
+                    <div class="gallery-item"><img src="https://images.pexels.com/photos/2082103/pexels-photo-2082103.jpeg" alt="Camper van"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <div class="container">
+                <h2 class="hidden">What Our Community Says</h2>
+                <div class="testimonial-container hidden">
+                    <div class="testimonial-card">
+                        <img src="minimal-profile-account-symbol-user-interface-theme-3d-icon-rendering-illustration-isolated-in-transparent-background-png.png" alt="User 1">
+                        <p>"Wore the Explorer tee to Sandakphu — felt the vibe! The quality is amazing and the design is pure love."</p>
+                        <div class="name">- Rohan Das</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="minimal-profile-account-symbol-user-interface-theme-3d-icon-rendering-illustration-isolated-in-transparent-background-png.png" alt="User 2">
+                        <p>"The calendar is on my desk. Every month, a new photo inspires me to plan my next trip. Brilliant concept!"</p>
+                        <div class="name">- Priya Sharma</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="minimal-profile-account-symbol-user-interface-theme-3d-icon-rendering-illustration-isolated-in-transparent-background-png.png" alt="User 3">
+                        <p>"Finally, a Bengali travel brand that feels authentic. I bought the mug and it's my new travel partner."</p>
+                        <div class="name">- Sayan Ghosh</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <div class="container">
+                <h2>Get Travel Tales & New Drops</h2>
+                <p>Join the Explorer family. Get travel stories & exclusive access to new merchandise drops in your inbox.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="travel.html">Travel</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <p>Email: explorershibaji@gmail.com</p>
+                    <p>Kolkata, West Bengal</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/explorer_shibaji?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                        <a href="http://www.youtube.com/@explorershibaji" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.facebook.com/share/1Cxw2LVuHe/" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                Copyright © Explorer Shibaji 2025. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // --- UPDATED: Cart Count Function ---
+        function updateCartCountDisplay() {
+            const cart = JSON.parse(localStorage.getItem('explorerShibajiCart')) || [];
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0); 
+            
+            const cartCountElement = document.querySelector('.cart-count');
+            if (cartCountElement) {
+                if (totalItems > 0) {
+                    cartCountElement.innerText = totalItems;
+                    cartCountElement.classList.add('visible');
+                } else {
+                    cartCountElement.innerText = '';
+                    cartCountElement.classList.remove('visible');
+                }
+            }
+        }
+        
+        // --- Sticky Navbar Scroll Effect ---
+        document.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.innerWidth > 768) { 
+                if (window.scrollY > 50) { 
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+        });
+
+        // --- Animation on Scroll ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+        
+        // --- NEW: Swiper Initialization (inside DOMContentLoaded) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Update cart count on load
+            updateCartCountDisplay();
+
+            // Initialize Swiper
+            const swiper = new Swiper('.swiper', {
+                loop: false, 
+                spaceBetween: 20, // Space between slides
+                
+                // Responsive breakpoints
+                breakpoints: {
+                    320: { slidesPerView: 1 },
+                    768: { slidesPerView: 2 },
+                    1024: { slidesPerView: 3 }
+                },
+
+                // Navigation arrows
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorer Shibaji - Travel</title> <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Lato:wght@400;700&family=Poppins:wght@400;500;700&family=Tiro+Bangla:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --color-beige: #ffffff;
+            --color-green: #000000;
+            --color-terracotta: #ee4e13;
+            --color-dark-text: #000000;
+            --color-white: #ffffff;
+            --font-heading: 'Hind Siliguri', 'Poppins', sans-serif;
+            --font-body: 'Lato', 'Poppins', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--color-beige);
+            color: var(--color-dark-text);
+            font-family: var(--font-body);
+            line-height: 1.7;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: 1px;}
+        h2 { font-size: 2.5rem; margin-bottom: 36px; color: var(--color-green); text-align: center;}
+        p { margin-bottom: 20px; font-size: 1.1rem; }
+        section { padding: 60px 0; }
+        a { text-decoration: none; color: var(--color-terracotta); transition: color 0.3s;}
+        a:hover { color: var(--color-green);}
+        
+        .btn {
+            display: inline-block; padding: 13px 30px; border-radius: 50px;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s;
+            outline: none; border: none; cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-terracotta) 0%, #c15932 100%);
+            color: var(--color-white);
+            box-shadow: 0 4px 15px rgba(210, 106, 68, 0.25);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #c15932 0%, var(--color-terracotta) 100%);
+            color: var(--color-white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(210, 106, 68, 0.35);
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 28px;
+            position: absolute; 
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            background: transparent; 
+            backdrop-filter: blur(0px); 
+            -webkit-backdrop-filter: blur(0px);
+            transition: background 0.3s ease, padding 0.3s ease, backdrop-filter 0.3s ease;
+        }
+        .navbar.scrolled {
+            position: fixed; 
+            padding: 10px 28px; 
+            background: rgba(0, 0, 0, 0.5); /* Black transparent bg */
+            backdrop-filter: blur(10px); 
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+        }
+        .navbar .logo-link {
+            background: transparent; padding: 0; border-radius: 10px;
+            box-shadow: none; transition: background 0.3s;
+        }
+        .logo-img { 
+            height: 48px; width: auto; display: block;
+            transition: height 0.3s ease;
+        }
+        .navbar.scrolled .logo-img { height: 40px; }
+        .menu { display: flex; gap: 0.8rem; list-style: none; }
+        .menu li { margin-left: 18px;}
+        .menu a {
+            color: var(--color-white);
+            font-size: 1.08rem; 
+            font-weight: 600; 
+            padding: 6px 13px;
+            border-radius: 22px; 
+            transition: background 0.2s, color 0.3s;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2); 
+        }
+        .menu a:hover { background: rgba(255,255,255,0.15); }
+        .menu a.active {
+            background: rgba(255,255,255,0.15); 
+            color: var(--color-white);
+        }
+        .cart-icon {
+            position: relative; font-size: 1.5rem; cursor: pointer; 
+            color: var(--color-white); 
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2); 
+            transition: color 0.3s ease;
+        }
+        .cart-count {
+            position: absolute; top: -6px; right: -12px;
+            background: var(--color-terracotta); color: var(--color-white);
+            padding: 4px 7px; border-radius: 50%; font-size: .76rem; font-weight: 700; display: none;
+        }
+        .cart-count.visible { display: block; }
+
+        /* --- PAGE HERO (for Travel page) --- */
+        .page-hero {
+            min-height: 80vh; 
+            padding-top: 200px;
+            padding-bottom: 50px;
+            background:
+                linear-gradient(to bottom, rgba(255,255,255,0) 70%, var(--color-white) 100%), 
+                linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                url('https://images.pexels.com/photos/3408744/pexels-photo-3408744.jpeg'); /* New Hero Image */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .page-hero h1 {
+            font-size: 3.5rem;
+            color: var(--color-white);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            animation: fadeIn 1.5s ease;
+        }
+
+        /* --- NEW: Travel Gallery Section --- */
+        .travel-gallery {
+            background: var(--color-white);
+            padding-top: 0;
+        }
+        .travel-gallery .container {
+             padding-top: 60px;
+        }
+        .vlog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+        }
+        .vlog-card {
+            background: #f9f9f9;
+            border-radius: 14px;
+            box-shadow: 0 5px 22px rgba(0,0,0,0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .vlog-card:hover {
+            transform: translateY(-7px) scale(1.02);
+            box-shadow: 0 16px 38px rgba(238, 78, 19, 0.18);
+        }
+        .vlog-card-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 220px;
+        }
+        .vlog-card-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 0 15px rgba(0,0,0,0.5);
+            pointer-events: none; /* Allows click-through to the link */
+        }
+        .vlog-card-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1; /* Makes content fill remaining space */
+        }
+        .vlog-card-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--color-green);
+        }
+        .vlog-card-content p {
+            font-size: 1rem;
+            color: var(--color-dark-text);
+            flex-grow: 1; /* Pushes button to the bottom */
+            margin-bottom: 25px;
+        }
+        .vlog-card-content .btn-primary {
+            align-self: flex-start; /* Aligns button to the left */
+        }
+
+        /* --- Gallery --- */
+        .gallery { 
+            background: var(--color-white);
+            padding-top: 0; /* Remove extra top padding */
+        }
+        .gallery-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); 
+            gap: 11px;
+        }
+        .gallery-item { 
+            overflow: hidden; 
+            border-radius: 9px; 
+        }
+        .gallery-item img {
+            width: 100%; 
+            height: 100%; 
+            max-height: 220px; 
+            object-fit: cover; 
+            transition: transform 0.42s;
+            cursor: pointer;
+        }
+        .gallery-item img:hover { 
+            transform: scale(1.09);
+        }
+
+
+        /* --- Newsletter --- */
+        .newsletter {
+            background: linear-gradient(87deg, var(--color-terracotta) 93%, #ea7c4f 100%);
+            color: var(--color-white); text-align: center;
+        }
+        .newsletter h2 { color: var(--color-white);}
+        .newsletter p { font-size: 1.12rem; margin-bottom: 26px; color: #fbeee0;}
+        .newsletter-form {
+            display: flex; justify-content: center; max-width: 480px; margin: 0 auto;
+        }
+        .newsletter-form input[type="email"] {
+            flex-grow: 1; padding: 15px;
+            border: none; border-radius: 50px 0 0 50px; font-size: 1rem; font-family: var(--font-body);
+        }
+        .newsletter-form button {
+            padding: 15px 30px; background: var(--color-green); color: var(--color-white);
+            font-family: var(--font-body); font-weight: 700; font-size: 1rem; cursor: pointer;
+            border-radius: 0 50px 50px 0; transition: background .3s;
+        }
+        .newsletter-form button:hover { background: #234646;}
+        
+        /* --- Footer --- */
+        footer {
+            background: var(--color-green); color: var(--color-beige); padding: 50px 0 22px;
+        }
+        .footer-container {
+            display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 27px; margin-bottom: 34px;
+        }
+        .footer-column h4 { font-family: var(--font-heading); color: var(--color-white); font-size: 1.15rem; margin-bottom: 17px;}
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 7px; }
+        .footer-column a, .footer-column p { color: var(--color-beige); opacity: .75;}
+        .footer-column a:hover { opacity: 1; color: var(--color-white);}
+        .social-icons { display: flex; gap: 17px;}
+        .social-icons a { font-size: 1.4rem;}
+        .copyright { text-align: center; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.15); opacity: .64;}
+        
+        /* --- Media Queries --- */
+        @media (max-width: 768px) {
+            .navbar { 
+                flex-direction: column; padding: 14px;
+                position: sticky; 
+                background: var(--color-white);
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+            }
+            .navbar .logo-link { margin-bottom: 14px;}
+            .menu { flex-wrap: wrap; justify-content: center;}
+            .menu a {
+                color: var(--color-green);
+                text-shadow: none;
+            }
+            .menu a:hover, .menu a.active {
+                background: #f9f9f9; 
+                color: var(--color-terracotta);
+            }
+            .cart-icon {
+                color: var(--color-green); 
+                text-shadow: none;
+                position: absolute; 
+                top: 28px;
+                right: 28px;
+            }
+            
+            .page-hero { min-height: 25vh; padding-top: 100px; }
+            .page-hero h1 { font-size: 2.5rem; }
+
+            .vlog-grid { grid-template-columns: 1fr; }
+
+            .btn { margin: 8px 0;}
+            .footer-container { text-align: center;}
+            .social-icons { justify-content: center;}
+        }
+
+        /* --- Keyframe Animations --- */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, transform;
+        }
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo-link">
+            <img src="111-removebg-preview.png" alt="Explorer Shibaji Logo" class="logo-img">
+        </a>
+        <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li> 
+            <li><a href="travel.html" class="active">Travel</a></li> <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+        <a href="checkout.html" class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count"></span>
+        </a>
+    </header>
+
+    <main>
+        <section class="page-hero" id="home">
+            <h1 class="hidden">Explore the Journeys</h1>
+        </section>
+
+        <section class="travel-gallery" id="gallery">
+            <div class="container">
+                <h2 class="hidden">From the Archives</h2>
+                
+                <div class="vlog-grid hidden">
+                    
+                    <div class="vlog-card">
+                        <a href="http://www.youtube.com/@explorershibaji" target="_blank" rel="noopener noreferrer" class="vlog-card-thumbnail">
+                            <img src="https://images.pexels.com/photos/2131856/pexels-photo-2131856.jpeg" alt="Sandakphu Trek Thumbnail">
+                            <div class="play-icon"><i class="fas fa-play-circle"></i></div>
+                        </a>
+                        <div class="vlog-card-content">
+                            <h3>Sandakphu-Phalut: Chasing the Sleeping Buddha</h3>
+                            <p>Relive the epic 7-day trek to Sandakphu, witnessing the breathtaking panorama of Kanchenjunga.</p>
+                            <a href="http://www.youtube.com/@explorershibaji" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Watch Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="vlog-card">
+                        <a href="http://www.youtube.com/@explorershibaji" target="_blank" rel="noopener noreferrer" class="vlog-card-thumbnail">
+                            <img src="https://images.pexels.com/photos/1563256/pexels-photo-1563256.jpeg" alt="Kolkata Street Food Thumbnail">
+                            <div class="play-icon"><i class="fas fa-play-circle"></i></div>
+                        </a>
+                        <div class="vlog-card-content">
+                            <h3>Kolkata Street Food: A Culinary Journey</h3>
+                            <p>From phuchka to kathi rolls, join me as I explore the legendary street food lanes of my home city.</p>
+                            <a href="http://www.youtube.com/@explorershibaji" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Watch Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="vlog-card">
+                        <a href="http://www.youtube.com/@explorershibaji" target="_blank" re="noopener noreferrer" class="vlog-card-thumbnail">
+                            <img src="https://images.pexels.com/photos/210012/pexels-photo-210012.jpeg" alt="North Sikkim Thumbnail">
+                            <div class="play-icon"><i class="fas fa-play-circle"></i></div>
+                        </a>
+                        <div class="vlog-card-content">
+                            <h3>North Sikkim: Adventure in Paradise</h3>
+                            <p>A rugged bike journey through the remote and beautiful landscapes of Gurudongmar Lake and Yumthang Valley.</p>
+                            <a href="http://www.youtube.com/@explorershibaji" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Watch Now</a>
+                        </div>
+                    </div>
+
+                    <div class="vlog-card">
+                        <a href="http://www.youtube.com/@explorershibaji" target="_blank" re="noopener noreferrer" class="vlog-card-thumbnail">
+                            <img src="https://images.pexels.com/photos/2082103/pexels-photo-2082103.jpeg" alt="Purulia Ajodhya Pahar Thumbnail">
+                            <div class="play-icon"><i class="fas fa-play-circle"></i></div>
+                        </a>
+                        <div class="vlog-card-content">
+                            <h3>Purulia: The Land of Palash</h3>
+                            <p>Exploring the rustic beauty of Ajodhya Pahar and the vibrant Palash flowers in spring. A hidden gem of Bengal.</p>
+                            <a href="http://www.youtube.com/@explorershibaji" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Watch Now</a>
+                        </div>
+                    </div>
+                    
+                    </div>
+            </div>
+        </section>
+
+        <section class="gallery" id="snapshots">
+            <div class="container">
+                <h2 class="hidden">Snapshots from the Road</h2>
+                <div class="gallery-grid hidden">
+                    <div class="gallery-item"><img src="https://images.pexels.com/photos/2131856/pexels-photo-2131856.jpeg" alt="Forest trail"></div>
+                    <div class="gallery-item"><img src="https://images.pexels.com/photos/3408744/pexels-photo-3408744.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Mountain sunset"></div>
+                    <div class="gallery-item"><img src="https://images.pexels.com/photos/632522/pexels-photo-632522.jpeg" alt="Aurora"></div>
+                    <div class="gallery-item"><img src="https://images.pexels.com/photos/210012/pexels-photo-210012.jpeg" alt="Mountain lake"></div>
+                    <div class="gallery-item"><img src="https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg" alt="Camper van"></div>
+                    <div class="gallery-item"><img src="https://images.pexels.com/photos/2082103/pexels-photo-2082103.jpeg" alt="Camper van"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <div class="container">
+                <h2>Get Travel Tales & New Drops</h2>
+                <p>Join the Explorer family. Get travel stories & exclusive access to new merchandise drops in your inbox.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="travel.html">Travel</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <p>Email: explorershibaji@gmail.com</p>
+                    <p>Kolkata, West Bengal</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/explorer_shibaji?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                        <a href="http://www.youtube.com/@explorershibaji" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.facebook.com/share/1Cxw2LVuHe/" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                Copyright © Explorer Shibaji 2025. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Cart Count Function ---
+        function updateCartCountDisplay() {
+            const cart = JSON.parse(localStorage.getItem('explorerShibajiCart')) || [];
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0); 
+            
+            const cartCountElement = document.querySelector('.cart-count');
+            if (cartCountElement) {
+                if (totalItems > 0) {
+                    cartCountElement.innerText = totalItems;
+                    cartCountElement.classList.add('visible');
+                } else {
+                    cartCountElement.innerText = '';
+                    cartCountElement.classList.remove('visible');
+                }
+            }
+        }
+        
+        // --- Sticky Navbar Scroll Effect ---
+        document.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.innerWidth > 768) { 
+                if (window.scrollY > 50) { 
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+        });
+
+        // --- Animation on Scroll ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+
+        // --- Initial Page Load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartCountDisplay();
+            
+            // Show the hero h1 after a short delay
+            setTimeout(() => {
+                document.querySelector('.page-hero h1').classList.add('show');
+            }, 300);
+
+            // Animate in the grid
+            setTimeout(() => {
+                document.querySelector('.vlog-grid').classList.add('show');
+            }, 500);
+        });
+    </script>
+</body>
+</html>

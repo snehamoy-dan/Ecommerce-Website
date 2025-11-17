@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorer Shibaji - About</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@400;500;700&family=Tiro+Bangla:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ALL NEW STYLES FROM INDEX.HTML --- */
+        :root {
+            --color-beige: #ffffff;
+            --color-green: #000000;
+            --color-terracotta: #ee4e13;
+            --color-dark-text: #000000;
+            --color-white: #ffffff;
+            --font-heading: 'Hind Siliguri', 'Poppins', sans-serif;
+            --font-body: 'Lato', 'Poppins', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--color-beige);
+            color: var(--color-dark-text);
+            font-family: var(--font-body);
+            line-height: 1.7;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: 1px;}
+        h2 { font-size: 2.5rem; margin-bottom: 36px; color: var(--color-green); text-align: center;}
+        section { padding: 60px 0; }
+        a { text-decoration: none; color: var(--color-terracotta); transition: color 0.3s;}
+        a:hover { color: var(--color-green);}
+        
+        .btn {
+            display: inline-block; padding: 13px 30px; border-radius: 50px;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s;
+            outline: none; border: none; cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-terracotta) 0%, #c15932 100%);
+            color: var(--color-white);
+            box-shadow: 0 4px 15px rgba(210, 106, 68, 0.25);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #c15932 0%, var(--color-terracotta) 100%);
+            color: var(--color-white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(210, 106, 68, 0.35);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-white); 
+            border: 2px solid var(--color-white); 
+        }
+        .btn-secondary:hover {
+            background: var(--color-white);
+            color: var(--color-green);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(47, 79, 79, 0.2);
+        }
+
+        /* --- TRANSPARENT/FROSTED NAVBAR --- */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 28px;
+            position: absolute; /* Floats on top */
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            background: transparent; /* FULLY transparent by default */
+            backdrop-filter: blur(0px); /* No blur by default */
+            -webkit-backdrop-filter: blur(0px);
+            transition: background 0.3s ease, padding 0.3s ease, backdrop-filter 0.3s ease;
+        }
+        
+        /* This is the state when scrolled */
+        .navbar.scrolled {
+            position: fixed; /* Sticks to top */
+            padding: 10px 28px; /* Shrinks */
+            background: rgba(47, 79, 79, 0.5); /* Semi-transparent green */
+            backdrop-filter: blur(10px); /* Frosted glass blur */
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Subtle shadow */
+        }
+        
+        /* Logo Link: shade removed */
+        .navbar .logo-link {
+            background: transparent; 
+            padding: 0; 
+            border-radius: 10px;
+            box-shadow: none; 
+            transition: background 0.3s;
+        }
+
+        .logo-img { 
+            height: 48px; width: auto; display: block;
+            transition: height 0.3s ease;
+        }
+        .navbar.scrolled .logo-img {
+            height: 40px; /* Logo shrinks on scroll */
+        }
+
+        .menu { display: flex; gap: 0.8rem; list-style: none; }
+        .menu li { margin-left: 18px;}
+        
+        /* Links are always white (for both transparent and frosted) */
+        .menu a {
+            color: var(--color-white);
+            font-size: 1.08rem; 
+            font-weight: 600; 
+            padding: 6px 13px;
+            border-radius: 22px; 
+            transition: background 0.2s, color 0.3s;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2); 
+        }
+        
+        .menu a:hover { 
+            background: rgba(255,255,255,0.15); 
+        }
+        /* Active link for this page */
+        .menu a.active {
+            background: rgba(255,255,255,0.15); 
+            color: var(--color-white);
+        }
+        
+        /* Cart icon is always white */
+        .cart-icon {
+            position: relative; font-size: 1.5rem; cursor: pointer; 
+            color: var(--color-white); 
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2); 
+            transition: color 0.3s ease;
+        }
+
+        .cart-count {
+            position: absolute; top: -6px; right: -12px;
+            background: var(--color-terracotta); color: var(--color-white);
+            padding: 4px 7px; border-radius: 50%; font-size: .76rem; font-weight: 700; display: none;
+        }
+        .cart-count.visible { display: block; }
+
+        /* --- NEW: PAGE HERO (for About page) --- */
+        .page-hero {
+            min-height: 80vh; 
+            padding-top: 200px;
+            padding-bottom: 50px;
+            /* New background image for about */
+            background:
+                linear-gradient(to bottom, rgba(255,255,255,0) 70%, var(--color-white) 100%), 
+                linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                url('269716169_461456645602208_8467043205489745217_n.png');
+            background-size: cover;
+            background-position: center 50%;
+        }
+
+        /* --- ABOUT STORY SECTION --- */
+        .about-story {
+            background: var(--color-white); /* White background for this section */
+            padding-top: 0; /* Connects to hero fade */
+        }
+        /* We need to re-add padding for the h2 */
+        .about-story .container {
+            padding-top: 60px;
+        }
+        .about-intro-content {
+            display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px;
+        }
+        .about-intro-content img {
+            width: 100%; max-width: 390px; border-radius: 16px; box-shadow: 0 12px 33px rgba(47, 79, 79, 0.12);
+            margin: 0 auto;
+        }
+        .about-intro-text h2 { margin-bottom: 14px; text-align: left;}
+        .about-intro-text p { font-size: 1.1rem; margin-bottom: 20px; color: var(--color-green);}
+        .about-intro-text p:last-of-type { margin-bottom: 0; }
+
+        /* --- OUR VALUES SECTION --- */
+        .our-values {
+            background: var(--color-beige);
+        }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .value-card {
+            background: var(--color-white);
+            padding: 35px 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 22px rgba(47,79,79,0.09);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(47,79,79,0.15);
+        }
+        .value-card i {
+            font-size: 2.5rem;
+            color: var(--color-terracotta);
+            margin-bottom: 20px;
+        }
+        .value-card h3 {
+            color: var(--color-green);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        /* --- CTA SECTION (Re-using newsletter styles) --- */
+        .newsletter {
+            background: linear-gradient(87deg, var(--color-terracotta) 93%, #ea7c4f 100%);
+            color: var(--color-white); text-align: center;
+        }
+        .newsletter h2 { color: var(--color-white);}
+        .newsletter p { font-size: 1.12rem; margin-bottom: 26px; color: #fbeee0;}
+        .newsletter .btn-secondary { /* Custom inverted style for this section */
+            background: var(--color-white);
+            color: var(--color-terracotta);
+            border-color: var(--color-white);
+        }
+        .newsletter .btn-secondary:hover {
+            background: var(--color-beige);
+            color: var(--color-terracotta);
+            border-color: var(--color-beige);
+            transform: translateY(-2px);
+        }
+        .newsletter .btn-primary { /* Add spacing */
+            margin-left: 15px;
+        }
+        
+        /* --- Footer --- */
+        footer {
+            background: var(--color-green); color: var(--color-beige); padding: 50px 0 22px;
+        }
+        .footer-container {
+            display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 27px; margin-bottom: 34px;
+        }
+        .footer-column h4 { font-family: var(--font-heading); color: var(--color-white); font-size: 1.15rem; margin-bottom: 17px;}
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 7px; }
+        .footer-column a, .footer-column p { color: var(--color-beige); opacity: .75;}
+        .footer-column a:hover { opacity: 1; color: var(--color-white);}
+        .social-icons { display: flex; gap: 17px;}
+        .social-icons a { font-size: 1.4rem;}
+        .copyright { text-align: center; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.15); opacity: .64;}
+        
+        /* --- Media Queries --- */
+        @media (max-width: 992px) {
+            .about-intro-content { grid-template-columns: 1fr; gap: 28px;}
+            .about-intro-content img { margin-bottom: 20px; max-width: 350px;}
+            .about-intro-text { text-align: center;}
+            .about-intro-text h2 { text-align: center;}
+        }
+        @media (max-width: 768px) {
+            /* Mobile navbar is solid white */
+            .navbar { 
+                flex-direction: column; 
+                padding: 14px;
+                position: sticky; 
+                background: var(--color-white);
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+            }
+            .navbar .logo-link { margin-bottom: 14px;}
+            .menu { flex-wrap: wrap; justify-content: center;}
+            /* Mobile links are dark */
+            .menu a {
+                color: var(--color-green);
+                text-shadow: none;
+            }
+            .menu a:hover, .menu a.active {
+                background: var(--color-beige); 
+                color: var(--color-terracotta);
+            }
+            /* Mobile cart is dark */
+            .cart-icon {
+                color: var(--color-green); 
+                text-shadow: none;
+                position: absolute; 
+                top: 28px;
+                right: 28px;
+            }
+            
+            .page-hero { min-height: 25vh; padding-top: 100px; }
+            .btn { margin: 8px 0;}
+            .newsletter .btn-primary { margin-left: 0; } /* Stack buttons on mobile */
+            .footer-container { text-align: center;}
+            .social-icons { justify-content: center;}
+        }
+
+        /* --- Keyframe Animations for Hero --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Animation on Scroll Classes --- */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo-link">
+            <img src="111-removebg-preview.png" alt="Explorer Shibaji Logo" class="logo-img">
+        </a>
+        <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="travel.html">Travel</a></li>
+            <li><a href="about.html" class="active">About</a></li> <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+        <a href="checkout.html" class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count"></span>
+        </a>
+    </header>
+
+    <main>
+
+        <section class="page-hero" id="home"></section>
+
+        <section class="about-story" id="story">
+            <div class="container">
+                <h2 class="hidden">Our Story</h2>
+                <div class="about-intro-content hidden">
+                    <img src="WhatsApp Image 2025-10-28 at 23.00.09_38fa123a.jpg" alt="Explorer Shibaji on a trail">
+                    <div class="about-intro-text">
+                        <h2>Meet Explorer Shibaji</h2>
+                        <p><strong>Explorer Shibaji</strong> isn't just a name; it's a journey. It started with a simple idea: capturing the untamed beauty of Bengal's hills and the majestic spirit of the Himalayas. I'm Shibaji, a traveler and photographer from Kolkata.</p>
+                        <p>My goal is to bottle that feeling of wanderlust—the chill of the mountain air, the warmth of a campfire, the story in a stranger's smile—and turn it into something you can hold. Every t-shirt, calendar, and mug is a piece of a story, a snapshot from the road, designed to inspire your next adventure.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="our-values">
+            <div class="container">
+                <h2 class="hidden">Our Philosophy</h2>
+                <div class="values-grid hidden">
+                    <div class="value-card">
+                        <i class="fas fa-mountain-sun"></i>
+                        <h3>Authentic Adventure</h3>
+                        <p>We believe in real, raw experiences. Our products are inspired by actual journeys, not just trends.</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-camera-retro"></i>
+                        <h3>Capture the Story</h3>
+                        <p>Every design tells a story. We aim to capture the emotion of a moment, not just a picture.</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Community Built</h3>
+                        <p>This is a community of explorers. We are built on the shared passion of fellow travelers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="newsletter hidden">
+            <div class="container">
+                <h2>Join the Journey</h2>
+                <p>Follow the travels, get inspired, and be the first to know about new drops and travel guides.</p>
+                <a href="shop.html" class="btn btn-secondary">Shop the Collection</a>
+                <a href="https://www.instagram.com/explorer_shibaji" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Follow on Instagram</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="travel.html">Travel</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <p>Email: explorershibaji@gmail.com</p>
+                    <p>Kolkata, West Bengal</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/explorer_shibaji?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                        <a href="http://www.youtube.com/@explorershibaji" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.facebook.com/share/1Cxw2LVuHe/" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                Copyright © Explorer Shibaji 2025. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- UPDATED: Cart Count Function ---
+        function updateCartCountDisplay() {
+            const cart = JSON.parse(localStorage.getItem('explorerShibajiCart')) || [];
+            // NEW: Sum quantities instead of cart.length
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0); 
+            
+            const cartCountElement = document.querySelector('.cart-count');
+            if (cartCountElement) {
+                if (totalItems > 0) {
+                    cartCountElement.innerText = totalItems;
+                    cartCountElement.classList.add('visible');
+                } else {
+                    cartCountElement.innerText = '';
+                    cartCountElement.classList.remove('visible');
+                }
+            }
+        }
+        document.addEventListener('DOMContentLoaded', updateCartCountDisplay);
+
+        // --- Sticky Navbar Scroll Effect ---
+        document.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.innerWidth > 768) { // Only run on desktop
+                if (window.scrollY > 50) { // 50px threshold
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+        });
+
+        // --- Animation on Scroll ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+
+        // Find all elements with the .hidden class and observe them
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>

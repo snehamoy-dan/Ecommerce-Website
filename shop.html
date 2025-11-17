@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorer Shibaji - Shop</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Lato:wght@400;700&family=Poppins:wght@400;500;700&family=Tiro+Bangla:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --color-beige: #ffffff;
+            --color-green: #000000;
+            --color-terracotta: #ee4e13;
+            --color-dark-text: #000000;
+            --color-white: #ffffff;
+            --font-heading: 'Hind Siliguri', 'Poppins', sans-serif;
+            --font-body: 'Lato', 'Poppins', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--color-beige);
+            color: var(--color-dark-text);
+            font-family: var(--font-body);
+            line-height: 1.7;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: 1px;}
+        h2 { font-size: 2.5rem; margin-bottom: 36px; color: var(--color-green); text-align: center;}
+        section { padding: 60px 0; }
+        a { text-decoration: none; color: var(--color-terracotta); transition: color 0.3s;}
+        a:hover { color: var(--color-green);}
+        
+        .btn {
+            display: inline-block; padding: 13px 30px; border-radius: 50px;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s;
+            outline: none; border: none; cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-terracotta) 0%, #c15932 100%);
+            color: var(--color-white);
+            box-shadow: 0 4px 15px rgba(210, 106, 68, 0.25);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #c15932 0%, var(--color-terracotta) 100%);
+            color: var(--color-white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(210, 106, 68, 0.35);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-white); 
+            border: 2px solid var(--color-white); 
+        }
+        .btn-secondary:hover {
+            background: var(--color-white);
+            color: var(--color-green);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(47, 79, 79, 0.2);
+        }
+
+        /* --- TRANSPARENT/FROSTED NAVBAR --- */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 28px;
+            position: absolute; 
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            background: transparent; 
+            backdrop-filter: blur(0px); 
+            -webkit-backdrop-filter: blur(0px);
+            transition: background 0.3s ease, padding 0.3s ease, backdrop-filter 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            position: fixed; 
+            padding: 10px 28px; 
+            background: rgba(47, 79, 79, 0.5); 
+            backdrop-filter: blur(10px); 
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+        }
+        
+        .navbar .logo-link {
+            background: transparent; 
+            padding: 0; 
+            border-radius: 10px;
+            box-shadow: none; 
+            transition: background 0.3s;
+        }
+
+        .logo-img { 
+            height: 48px; width: auto; display: block;
+            transition: height 0.3s ease;
+        }
+        .navbar.scrolled .logo-img {
+            height: 40px; 
+        }
+
+        .menu { display: flex; gap: 0.8rem; list-style: none; }
+        .menu li { margin-left: 18px;}
+        
+        .menu a {
+            color: var(--color-white);
+            font-size: 1.08rem; 
+            font-weight: 600; 
+            padding: 6px 13px;
+            border-radius: 22px; 
+            transition: background 0.2s, color 0.3s;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2); 
+        }
+        
+        .menu a:hover { 
+            background: rgba(255,255,255,0.15); 
+        }
+        .menu a.active {
+            background: rgba(255,255,255,0.15); 
+            color: var(--color-white);
+        }
+        
+        .cart-icon {
+            position: relative; font-size: 1.5rem; cursor: pointer; 
+            color: var(--color-white); 
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2); 
+            transition: color 0.3s ease;
+        }
+
+        .cart-count {
+            position: absolute; top: -6px; right: -12px;
+            background: var(--color-terracotta); color: var(--color-white);
+            padding: 4px 7px; border-radius: 50%; font-size: .76rem; font-weight: 700; display: none;
+        }
+        .cart-count.visible { display: block; }
+
+        /* --- PAGE HERO (for Shop page) --- */
+        .page-hero {
+            min-height: 80vh; 
+            padding-top: 200px;
+            padding-bottom: 50px;
+            background:
+                linear-gradient(to bottom, rgba(255,255,255,0) 70%, var(--color-white) 100%), 
+                linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                url('road-mountains-sunset-path-163848.jpeg');
+            background-size: cover;
+            background-position: center 30%;
+        }
+
+        /* --- Shop Page Styles --- */
+        .shop-page { 
+            background: var(--color-white);
+            padding-top: 0; 
+        }
+        .shop-page .container {
+            padding-top: 60px;
+        }
+
+        /* --- Category Filter Styles --- */
+        .category-filters {
+            margin-bottom: 20px; /* Reduced margin */
+        }
+        .main-categories, .sub-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+            justify-content: center;
+        }
+        /* NEW: Wrapper for sub-categories, hidden by default */
+        .sub-category-wrapper {
+            display: none;
+            margin-top: 15px;
+        }
+        .sub-category-wrapper.visible {
+            display: block;
+        }
+
+        .filter-btn {
+            display: block;
+            padding: 10px 25px;
+            background: var(--color-white);
+            color: var(--color-green);
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            font-weight: 600;
+            font-family: var(--font-body);
+            transition: all 0.3s ease;
+        }
+        .filter-btn:hover {
+            background: #f0f0f0;
+            border-color: #ccc;
+        }
+        .filter-btn.active {
+            background: var(--color-terracotta);
+            color: var(--color-white);
+            border-color: var(--color-terracotta);
+        }
+        .sub-categories .filter-btn {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            background: #f9f9f9;
+        }
+        .sub-categories .filter-btn.active {
+            background: var(--color-green);
+            color: var(--color-white);
+            border-color: var(--color-green);
+        }
+
+        /* Class to hide products */
+        .product-card.hide-product {
+            display: none;
+        }
+
+        .product-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); 
+            gap: 28px;
+        }
+        .product-card {
+            background: var(--color-beige);
+            border: 1px solid #f0f0f0; 
+            border-radius: 14px; box-shadow: 0 5px 22px rgba(0,0,0,0.08);
+            overflow: hidden; text-align: center; transition: transform 0.3s, box-shadow 0.3s;
+            display: flex; flex-direction: column; justify-content: space-between;
+            position: relative;
+        }
+        .product-card:hover { transform: translateY(-7px) scale(1.02); box-shadow: 0 16px 38px rgba(238, 78, 19, 0.18);}
+        .product-card img { width: 100%; height: 280px; object-fit: cover; cursor: pointer;}
+        .product-card-content { padding: 21px;}
+        .product-card h3 { font-size: 1.32rem; margin-bottom: 8px;}
+        .product-card .price { font-size: 1.15rem; font-weight: 700; color: var(--color-terracotta); margin-bottom: 12px;} 
+        
+        .cart-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+        }
+        .quantity-btn {
+            background: var(--color-white);
+            border: 1px solid #ddd;
+            color: var(--color-terracotta);
+            cursor: pointer;
+            width: 40px; 
+            height: 40px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+        .quantity-btn:hover {
+            background: var(--color-terracotta);
+            color: var(--color-white);
+        }
+        .item-quantity {
+            padding: 0 15px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--color-green);
+        }
+        .cart-controls .add-to-cart-btn {
+            width: 100%;
+            max-width: 200px; 
+        }
+        
+        /* --- Modal Styles --- */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .modal.visible {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-content {
+            background-color: var(--color-white);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 800px;
+            position: relative;
+            padding: 30px;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        .modal.visible .modal-content {
+            transform: scale(1);
+        }
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: #aaa;
+            font-size: 2.5rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .modal-close:hover {
+            color: var(--color-terracotta);
+        }
+        
+        .modal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        .modal-image img {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .modal-details h3 {
+            font-size: 2rem;
+            color: var(--color-green);
+            margin-bottom: 15px;
+        }
+        .modal-details .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-terracotta);
+            margin-bottom: 15px;
+        }
+        .modal-details p {
+            font-size: 1rem;
+            margin-bottom: 25px;
+            color: var(--color-dark-text);
+        }
+        .modal-details .cart-controls {
+            justify-content: flex-start; 
+        }
+        
+        /* --- Footer --- */
+        footer {
+            background: var(--color-green); color: var(--color-beige); padding: 50px 0 22px;
+        }
+        .footer-container {
+            display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 27px; margin-bottom: 34px;
+        }
+        .footer-column h4 { font-family: var(--font-heading); color: var(--color-white); font-size: 1.15rem; margin-bottom: 17px;}
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 7px; }
+        .footer-column a, .footer-column p { color: var(--color-beige); opacity: .75;}
+        .footer-column a:hover { opacity: 1; color: var(--color-white);}
+        .social-icons { display: flex; gap: 17px;}
+        .social-icons a { font-size: 1.4rem;}
+        .copyright { text-align: center; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.15); opacity: .64;}
+        
+        /* --- Media Queries --- */
+        @media (max-width: 768px) {
+            .navbar { 
+                flex-direction: column; 
+                padding: 14px;
+                position: sticky; 
+                background: var(--color-white);
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+            }
+            .navbar .logo-link { margin-bottom: 14px;}
+            .menu { flex-wrap: wrap; justify-content: center;}
+            .menu a {
+                color: var(--color-green);
+                text-shadow: none;
+            }
+            .menu a:hover, .menu a.active {
+                background: var(--color-beige); 
+                color: var(--color-terracotta);
+            }
+            .cart-icon {
+                color: var(--color-green); 
+                text-shadow: none;
+                position: absolute; 
+                top: 28px;
+                right: 28px;
+            }
+            
+            .page-hero { min-height: 25vh; padding-top: 100px; }
+            .btn { margin: 8px 0;}
+            .footer-container { text-align: center;}
+            .social-icons { justify-content: center;}
+
+            .modal-grid {
+                grid-template-columns: 1fr; 
+            }
+            .modal-image {
+                max-height: 250px;
+                overflow: hidden;
+            }
+            .modal-details h3 { font-size: 1.5rem; }
+            .modal-details .price { font-size: 1.2rem; }
+        }
+
+        /* --- Keyframe Animations for Hero --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Animation on Scroll Classes --- */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo-link">
+            <img src="111-removebg-preview.png" alt="Explorer Shibaji Logo" class="logo-img">
+        </a>
+        <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html" class="active">Shop</a></li> 
+            <li><a href="travel.html">Travel</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+        <a href="checkout.html" class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count"></span>
+        </a>
+    </header>
+
+    <main>
+        <section class="page-hero" id="home"></section>
+
+        <section class="shop-page" id="shop">
+            <div class="container">
+                <h2 class="hidden">Shop Our Collection</h2>
+                
+                <div class="category-filters">
+                    <ul class="main-categories">
+                        <li><a href="#" class="filter-btn active" data-filter="all">All Products</a></li>
+                        <li><a href="#" class="filter-btn" data-filter="tshirt">Tshirt</a></li>
+                        <li><a href="#" class="filter-btn" data-filter="calendar">Calender</a></li>
+                        <li><a href="#" class="filter-btn" data-filter="accessories">Accessories</a></li>
+                    </ul>
+                </div>
+        
+                <div class="product-grid hidden">
+                    
+                    <div class="product-card" data-category="tshirt">
+                        <img src="Green.jpg" alt="Explorer T-Shirt">
+                        <div class="product-card-content">
+                            <h3>Wanderlust Tee (Forest Green)</h3>
+                            <div class="price">₹799</div>
+                            <div class="cart-controls" 
+                                 data-id="p1"
+                                 data-name="Wanderlust Tee (Forest Green)"
+                                 data-price="799"
+                                 data-image="Green.jpg"
+                                 data-desc="Our classic 100% cotton tee in a deep forest green. Perfect for your next trek.">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-category="calendar">
+                        <img src="Gemini_Generated_Image_hy4p38hy4p38hy4p.png" alt="Travel Calendar 2025">
+                        <div class="product-card-content">
+                            <h3>Himalayan Trails Calendar 2025</h3>
+                            <div class="price">₹499</div>
+                            <div class="cart-controls" 
+                                 data-id="p2"
+                                 data-name="Himalayan Trails Calendar 2025"
+                                 data-price="499"
+                                 data-image="Gemini_Generated_Image_hy4p38hy4p38hy4p.png"
+                                 data-desc="12 months of stunning Himalayan photography by Explorer Shibaji.">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="tshirt">
+                        <img src="Black.jpg" alt="Black T-Shirt">
+                        <div class="product-card-content">
+                            <h3>Wanderlust Tee (Black)</h3>
+                            <div class="price">₹349</div>
+                            <div class="cart-controls" 
+                                 data-id="p3"
+                                 data-name="Wanderlust Tee (Black)"
+                                 data-price="349"
+                                 data-image="Black.jpg"
+                                 data-desc="The same classic tee, in versatile black. A must-have for any traveler.">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="calendar">
+                        <img src="Gemini_Generated_Image_tlp7dltlp7dltlp7.png" alt="Travel Calendar 2025">
+                        <div class="product-card-content">
+                            <h3>Himalayan Trails Calendar 2025</h3>
+                            <div class="price">₹499</div>
+                            <div class="cart-controls" 
+                                 data-id="p2"
+                                 data-name="Himalayan Trails Calendar 2025"
+                                 data-price="499"
+                                 data-image="Gemini_Generated_Image_tlp7dltlp7dltlp7.png"
+                                 data-desc="12 months of stunning Himalayan photography by Explorer Shibaji.">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="accessories mug">
+                        <img src="https://images.pexels.com/photos/1207918/pexels-photo-1207918.jpeg" alt="Enamel Mug">
+                        <div class="product-card-content">
+                            <h3>'Adventure Awaits' Coffee Mug</h3>
+                            <div class="price">₹299</div>
+                            <div class="cart-controls" 
+                                 data-id="p4"
+                                 data-name="'Adventure Awaits' Coffee Mug"
+                                 data-price="299"
+                                 data-image="https://images.pexels.com/photos/1207918/pexels-photo-1207918.jpeg"
+                                 data-desc="A durable and lightweight enamel mug, perfect for campfires and morning coffee.">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="accessories cap">
+                        <img src="https://images.pexels.com/photos/1124465/pexels-photo-1124465.jpeg" alt="Travel Journal">
+                        <div class="product-card-content">
+                            <h3>Travel Cap</h3>
+                            <div class="price">₹199</div>
+                            <div class="cart-controls" 
+                                 data-id="p5"
+                                 data-name="Travel Cap"
+                                 data-price="199"
+                                 data-image="https://images.pexels.com/photos/1124465/pexels-photo-1124465.jpeg"
+                                 data-desc="A beautiful, genuine cap with all your travel stories.">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="accessories magnet">
+                        <img src="https://images.pexels.com/photos/15569097/pexels-photo-15569097.jpeg" alt="Beanie">
+                        <div class="product-card-content">
+                            <h3>Travel Fridge Magnet</h3>
+                            <div class="price">₹99</div>
+                            <div class="cart-controls" 
+                                 data-id="p6"
+                                 data-name="Travel Fridge Magnet"
+                                 data-price="99"
+                                 data-image="https://images.pexels.com/photos/15569097/pexels-photo-15569097.jpeg"
+                                 data-desc="A beautiful fridge magnet with lots of memories.">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+    </footer>
+    
+    <div id="quick-view-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-grid">
+                <div class="modal-image">
+                    <img id="modal-img" src="Green.jpg" alt="Product Image">
+                </div>
+                <div class="modal-details">
+                    <h3 id="modal-title">Product Title</h3>
+                    <div id="modal-price" class="price">₹0.00</div>
+                    <p id="modal-desc">Product description goes here.</p>
+                    <div class="cart-controls" id="modal-cart-controls"
+                         data-id=""
+                         data-name=""
+                         data-price=""
+                         data-image="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // --- UPDATED: Cart Count Function ---
+        function updateCartCountDisplay() {
+            const cart = JSON.parse(localStorage.getItem('explorerShibajiCart')) || [];
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0); 
+            
+            const cartCountElement = document.querySelector('.cart-count');
+            if (cartCountElement) {
+                if (totalItems > 0) {
+                    cartCountElement.innerText = totalItems;
+                    cartCountElement.classList.add('visible');
+                } else {
+                    cartCountElement.innerText = '';
+                    cartCountElement.classList.remove('visible');
+                }
+            }
+        }
+
+        // --- Sticky Navbar Scroll Effect ---
+        document.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.innerWidth > 768) { 
+                if (window.scrollY > 50) { 
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+        });
+
+        // --- Animation on Scroll ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+
+
+        // --- Full Cart & Quick View Functionality ---
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Cart Management Functions ---
+            function getCart() {
+                return JSON.parse(localStorage.getItem('explorerShibajiCart')) || [];
+            }
+
+            function saveCart(cart) {
+                localStorage.setItem('explorerShibajiCart', JSON.stringify(cart));
+                updateCartCountDisplay();
+                renderShopButtons(); 
+                renderModalCartControls(); 
+            }
+
+            function addToCart(product) {
+                let cart = getCart();
+                const existingItem = cart.find(item => item.id === product.id);
+                
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push({...product, quantity: 1});
+                }
+                saveCart(cart);
+            }
+
+            function updateQuantity(id, change) {
+                let cart = getCart();
+                const itemIndex = cart.findIndex(item => item.id === id);
+
+                if (itemIndex > -1) {
+                    cart[itemIndex].quantity += change;
+                    if (cart[itemIndex].quantity <= 0) {
+                        cart.splice(itemIndex, 1);
+                    }
+                }
+                saveCart(cart);
+            }
+            
+            // --- Shop Page UI ---
+            function renderShopButtons() {
+                const cart = getCart();
+                const controlDivs = document.querySelectorAll('.product-grid .cart-controls');
+
+                controlDivs.forEach(div => {
+                    const id = div.dataset.id;
+                    const itemInCart = cart.find(item => item.id === id);
+
+                    if (itemInCart) {
+                        div.innerHTML = `
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn decrease-btn" data-id="${id}">-</button>
+                                <span class="item-quantity">${itemInCart.quantity}</span>
+                                <button class="quantity-btn increase-btn" data-id="${id}">+</button>
+                            </div>
+                        `;
+                    } else {
+                        div.innerHTML = `
+                            <a href="#" class="btn btn-primary add-to-cart-btn">Add to Cart</a>
+                        `;
+                    }
+                });
+            }
+
+            // --- REPLACE your old function with this new one ---
+            function initShopEventListeners() {
+                const productGrid = document.querySelector('.product-grid');
+    
+                productGrid.addEventListener('click', (e) => {
+                    const target = e.target;
+        
+                // --- THIS IS THE NEW PART ---
+                // Check if the click was on an IMAGE inside a product card
+                if (target.tagName === 'IMG' && target.closest('.product-card')) {
+                    e.preventDefault();
+                    const card = target.closest('.product-card');
+                    if (!card) return; // Safety check
+            
+                    const controls = card.querySelector('.cart-controls');
+                    if (!controls) return; // Safety check
+            
+                            // Build the product object from the controls data
+                    const product = {
+                        id: controls.dataset.id,
+                        name: controls.dataset.name,
+                        price: controls.dataset.price,
+                        image: controls.dataset.image,
+                        desc: controls.dataset.desc
+                    };
+                    openModal(product);
+                    return; // We're done
+                }
+                // --- END OF NEW PART ---
+
+                // This part for 'Add to Cart', '+', '-' remains the same
+                const controls = target.closest('.cart-controls');
+                if (!controls) return;
+        
+                const id = controls.dataset.id;
+
+                if (target.classList.contains('add-to-cart-btn')) {
+                    e.preventDefault();
+                    const product = {
+                        id: id,
+                        name: controls.dataset.name,
+                        price: controls.dataset.price,
+                        image: controls.dataset.image
+                    };
+                        addToCart(product);
+                } 
+                else if (target.classList.contains('increase-btn')) {
+                    e.preventDefault();
+                    updateQuantity(id, 1);
+                    } 
+                else if (target.classList.contains('decrease-btn')) {
+                    e.preventDefault();
+                    updateQuantity(id, -1);
+                }
+            });
+        }
+
+            // --- Modal UI ---
+            const modal = document.getElementById('quick-view-modal');
+            const modalCloseBtn = modal.querySelector('.modal-close');
+            const modalImg = modal.querySelector('#modal-img');
+            const modalTitle = modal.querySelector('#modal-title');
+            const modalPrice = modal.querySelector('#modal-price');
+            const modalDesc = modal.querySelector('#modal-desc');
+            const modalCartControls = modal.querySelector('#modal-cart-controls');
+
+            function openModal(product) {
+                modalImg.src = product.image;
+                modalTitle.innerText = product.name;
+                modalPrice.innerText = `₹${product.price}`;
+                modalDesc.innerText = product.desc;
+                
+                modalCartControls.dataset.id = product.id;
+                modalCartControls.dataset.name = product.name;
+                modalCartControls.dataset.price = product.price;
+                modalCartControls.dataset.image = product.image;
+                
+                renderModalCartControls();
+                modal.classList.add('visible');
+            }
+
+            function closeModal() {
+                modal.classList.remove('visible');
+                renderShopButtons(); 
+            }
+            
+            function renderModalCartControls() {
+                const cart = getCart();
+                const id = modalCartControls.dataset.id;
+                if (!id) return; 
+                
+                const itemInCart = cart.find(item => item.id === id);
+
+                if (itemInCart) {
+                    modalCartControls.innerHTML = `
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn decrease-btn" data-id="${id}">-</button>
+                            <span class="item-quantity">${itemInCart.quantity}</span>
+                            <button class="quantity-btn increase-btn" data-id="${id}">+</button>
+                        </div>
+                    `;
+                } else {
+                    modalCartControls.innerHTML = `
+                        <a href="#" class="btn btn-primary add-to-cart-btn">Add to Cart</a>
+                    `;
+                }
+            }
+
+            function initModalEventListeners() {
+                modalCloseBtn.addEventListener('click', closeModal);
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        closeModal();
+                    }
+                });
+                
+                modalCartControls.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = e.target;
+                    const id = modalCartControls.dataset.id;
+
+                    if (target.classList.contains('add-to-cart-btn')) {
+                        const product = {
+                            id: id,
+                            name: modalCartControls.dataset.name,
+                            price: modalCartControls.dataset.price,
+                            image: modalCartControls.dataset.image
+                        };
+                        addToCart(product);
+                    } 
+                    else if (target.classList.contains('increase-btn')) {
+                        updateQuantity(id, 1);
+                    } 
+                    else if (target.classList.contains('decrease-btn')) {
+                        updateQuantity(id, -1);
+                    }
+                });
+            }
+
+           // --- NEW: Category Filtering ---
+            const mainCategoryButtons = document.querySelectorAll('.main-categories .filter-btn');
+            const productCards = document.querySelectorAll('.product-grid .product-card');
+            const filtersContainer = document.querySelector('.category-filters'); // This is the <div> wrapper
+
+            if (filtersContainer) {
+                // Listen on the container itself
+                filtersContainer.addEventListener('click', (e) => {
+                    // Only act on clicks on the filter buttons
+                    if (!e.target.classList.contains('filter-btn')) return;
+                    
+                    e.preventDefault();
+                    const clickedBtn = e.target;
+                    const filter = clickedBtn.dataset.filter;
+
+                    // --- 1. Manage Active States ---
+                    // Remove 'active' from all main buttons
+                    mainCategoryButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add 'active' to the one that was clicked
+                    clickedBtn.classList.add('active');
+                    
+                    // --- 2. Filter Products ---
+                    productCards.forEach(card => {
+                        const categories = card.dataset.category; // Get category from product card
+                        
+                        if (filter === 'all') {
+                            card.classList.remove('hide-product');
+                        } else {
+                            // This will work for 'tshirt', 'calendar', and 'accessories'
+                            // because the accessory cards have "accessories" in their data-category
+                            if (categories.includes(filter)) {
+                                card.classList.remove('hide-product');
+                            } else {
+                                card.classList.add('hide-product');
+                            }
+                        }
+                    });
+                });
+            }
+            // --- End of new filter block ---
+
+            // --- Initial Page Load ---
+            updateCartCountDisplay();
+            renderShopButtons();
+            initShopEventListeners();
+            initModalEventListeners();
+        });
+
+    </script>
+</body>
+</html>
